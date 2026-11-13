@@ -245,9 +245,9 @@ export default function RootLayout({ children }) {
                 <span className="footer-link-dot">•</span>
                 <Link href="/terms/">Terms of Service</Link>
                 <span className="footer-link-dot">•</span>
-                <Link href="/contact/">Contact Engineering</Link>
+                <Link href="/contact/">Contact</Link>
                 <span className="footer-link-dot">•</span>
-                <Link href="/about/">About Agency</Link>
+                <Link href="/about/">About DocBrio</Link>
                 <span className="footer-link-dot">•</span>
                 <Link href="/blog/">Guides</Link>
               </div>

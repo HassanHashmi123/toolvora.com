@@ -29,7 +29,7 @@ export default function Home() {
     },
     {
       q: 'Can DocBrio read scanned PDFs?',
-      a: 'Partly. PDF to Word and PDF to Excel use OCR in your browser for pages that are scans. The OCR recognises English text, is slower than a normal conversion and can make mistakes, so always check the result.',
+      a: 'DocBrio extracts text from PDFs that contain real text. Scanned PDFs, which are pictures of pages, are not supported yet.',
     },
   ];
 
@@ -205,6 +205,23 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Frequently Asked Questions Section */}
+      <section id="faqs" className="panel info" style={{ maxWidth: '980px', margin: '40px auto', scrollMarginTop: '90px' }}>
+        <h2 style={{ fontSize: '24px', fontWeight: 800, color: '#fff', marginBottom: '8px' }}>
+          Frequently Asked Questions
+        </h2>
+        <p style={{ color: 'var(--ink-muted)', marginBottom: '20px' }}>
+          Everything you need to know about DocBrio&apos;s privacy model, features, and file security.
+        </p>
+
+        {faqs.map((f, i) => (
+          <details key={i}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </section>
+
       {/* How a file moves through a tool */}
       <section id="vibeans-showcase" className="vibeans-arch-section" style={{ scrollMarginTop: '90px' }}>
         <div className="vibeans-arch-header">
@@ -317,27 +334,10 @@ export default function Home() {
               </svg>
             </a>
             <Link href="/contact/" className="agency-dock-btn secondary">
-              <span>Contact Engineering &rarr;</span>
+              <span>Contact &rarr;</span>
             </Link>
           </div>
         </div>
-      </section>
-
-      {/* Frequently Asked Questions Section */}
-      <section id="faqs" className="panel info" style={{ maxWidth: '980px', margin: '40px auto', scrollMarginTop: '90px' }}>
-        <h2 style={{ fontSize: '24px', fontWeight: 800, color: '#fff', marginBottom: '8px' }}>
-          Frequently Asked Questions
-        </h2>
-        <p style={{ color: 'var(--ink-muted)', marginBottom: '20px' }}>
-          Everything you need to know about DocBrio&apos;s privacy model, features, and file security.
-        </p>
-
-        {faqs.map((f, i) => (
-          <details key={i}>
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
       </section>
     </>
   );

@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { og } from '../../lib/tools';
+import { tools, og } from '../../lib/tools';
 
-const TITLE = 'About Us';
-const DESC = 'Who builds DocBrio, why the tools process files in your browser instead of uploading them, and how to reach Vibeans Solutions.';
+const TITLE = 'About DocBrio';
+const DESC = 'What DocBrio is, which tools it offers, how your files are handled, and who builds it.';
 export const metadata = {
   title: TITLE,
   description: DESC,
@@ -15,11 +15,26 @@ export default function AboutPage() {
     <>
       <div className="panel" style={{ borderTop: '3px solid var(--vibeans-orange)' }}>
         <div className="section-eyebrow">
-          ENGINEERED BY VIBEANS SOLUTIONS
+          ABOUT DOCBRIO
         </div>
         <h1 style={{ fontSize: 'clamp(24px, 4.5vw, 32px)' }}>About DocBrio</h1>
         <p className="sub" style={{ fontSize: '16px' }}>
-          DocBrio was built by <b>Vibeans Solutions</b> around one question: why should you have to upload a private document to somebody else&apos;s server just to convert or edit it?
+          DocBrio is a set of {tools.length} free tools for PDF files, Office documents and images. You can convert, merge, edit, sign, crop and compress files without making an account.
+        </p>
+
+        <h2 style={{ fontSize: '24px', marginTop: 28 }}>What the tools do</h2>
+        <p style={{ color: 'var(--ink-secondary)' }}>
+          The PDF tools merge, edit, sign and crop PDF files. The converters change files between PDF, Word, Excel, PowerPoint and JPG. The image tools compress pictures, remove a background or a small object, and convert between PNG, JPG, WebP, AVIF and ICO. There are also a QR code generator, a password generator, an email address checker, a word counter and a case converter. Every tool has its own page that explains what it can and cannot do.
+        </p>
+
+        <h2 style={{ fontSize: '24px', marginTop: 28 }}>How your files are handled</h2>
+        <p style={{ color: 'var(--ink-secondary)' }}>
+          When you choose a file, your browser reads it and your device does the work. The file is not sent to DocBrio, and the site keeps no copy. Two things do use the network: some tools download an open source code library from a public CDN the first time you use them, and the Email Verifier sends only the domain after the @ sign to a public DNS service. The <Link href="/privacy-policy/">Privacy Policy</Link> has the details.
+        </p>
+
+        <h2 style={{ fontSize: '24px', marginTop: 28 }}>Who builds it</h2>
+        <p style={{ color: 'var(--ink-secondary)' }}>
+          DocBrio is built and maintained by Vibeans Solutions. It started from one question: why should you have to upload a private document to somebody else&apos;s server just to convert or edit it? The site is free to use and is meant to be paid for by advertising.
         </p>
 
         <div className="about-pillars-grid">
@@ -48,7 +63,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <h2 style={{ fontSize: '24px', marginTop: 36 }}>Leadership & Engineering Team</h2>
+        <h2 style={{ fontSize: '24px', marginTop: 36 }}>The team</h2>
         <p style={{ color: 'var(--ink-secondary)', marginBottom: 20 }}>
           The people behind DocBrio:
         </p>
@@ -103,50 +118,10 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="panel info" style={{ padding: '28px', margin: '30px 0 0', background: 'var(--bg-surface-elevated)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 12 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/vibeans-logo.png"
-              alt="Vibeans Solutions Crest"
-              width="50"
-              height="50"
-              style={{ borderRadius: '50%', border: '2px solid rgba(255,122,0,0.5)', flexShrink: 0 }}
-            />
-            <div>
-              <h2 style={{ fontSize: '20px', margin: 0 }}>About Vibeans Solutions</h2>
-              <span style={{ fontSize: '11px', color: 'var(--vibeans-orange)', fontWeight: 700, letterSpacing: '0.04em' }}>WE BUILD • YOU GROW</span>
-            </div>
-          </div>
-          <p style={{ color: 'var(--ink-secondary)' }}>
-            <b>Vibeans Solutions</b> is a software development company that builds web applications, SaaS products and AI integrations for its clients.
-          </p>
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 18 }}>
-            <a
-              href="https://www.vibeanssolutions.site/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn"
-              style={{ margin: 0 }}
-            >
-              <span>Explore Vibeans Solutions Website</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M7 17l9.2-9.2M17 17V8H8" />
-              </svg>
-            </a>
-            <a
-              href="https://wa.me/923711191446"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp-pill"
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.586 1.761.884 2.79.885h.001c3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.586-5.771-5.768-5.771zm3.375 8.188c-.141.398-.823.774-1.144.821-.321.047-.734.07-2.158-.518-1.713-.708-2.822-2.457-2.907-2.57-.085-.113-.694-.925-.694-1.765s.437-1.252.593-1.423c.155-.171.338-.214.451-.214s.226.002.324.007c.103.005.241-.039.377.288.141.339.48 1.171.522 1.257.042.086.07.186.014.299-.056.113-.085.184-.169.282-.085.099-.178.221-.254.296-.085.085-.173.177-.074.347.099.17.439.724.942 1.172.647.577 1.193.755 1.363.84.17.085.268.071.367-.043.099-.113.424-.494.537-.664.113-.17.226-.141.381-.085.155.056.988.466 1.157.551.17.085.283.127.324.198.043.071.043.41-.098.808z" />
-              </svg>
-              <span>Direct WhatsApp: +92 371 1191446</span>
-            </a>
-          </div>
-        </div>
+        <h2 style={{ fontSize: '20px', marginTop: 8 }}>About Vibeans Solutions</h2>
+        <p style={{ color: 'var(--ink-secondary)' }}>
+          <b>Vibeans Solutions</b> is a software company that builds web applications, SaaS products and AI integrations for clients. Visit <a href="https://www.vibeanssolutions.site/" target="_blank" rel="noopener noreferrer">vibeanssolutions.site</a>, or <Link href="/contact/">contact us</Link> about a project or a problem with a tool.
+        </p>
       </div>
     </>
   );

@@ -162,7 +162,7 @@ export default function HomeClient({ tools }) {
               </span>
             )}
           </div>
-          <span>{t.sub}</span>
+          <span>{t.card || t.sub}</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: 10, fontSize: '12px', color: 'var(--vibeans-blue-light)', fontWeight: 600 }}>
             <span>{t.soon ? 'Coming Soon' : 'Launch Tool'}</span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">

@@ -17,36 +17,19 @@ function toLines(items, tol) {
   return lines;
 }
 
-// Image-only pages (scans, or PDFs made from screenshots) have no text layer, so read them with OCR
-async function ocrPage(page, getWorker) {
-  const sc = 2, vp = page.getViewport({ scale: sc });
-  const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
-  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
-  await page.render({ canvasContext: x, viewport: vp }).promise;
-  const { data } = await (await getWorker()).recognize(c);
-  // Table borders come back as "|" characters; drop them so they don't end up in the text
-  const words = (data.words || []).map((w) => ({ ...w, text: w.text.replace(/[|¦]/g, '').trim() })).filter((w) => w.text && w.confidence > 30);
-  const hs = words.map((w) => w.bbox.y1 - w.bbox.y0).sort((a, b) => a - b);
-  const tol = hs.length ? hs[hs.length >> 1] / sc / 2 : 3;
-  return toLines(words.map((w) => ({ s: w.text, x: w.bbox.x0 / sc, y: (vp.height - (w.bbox.y0 + w.bbox.y1) / 2) / sc, w: (w.bbox.x1 - w.bbox.x0) / sc })), tol);
-}
-
-async function readPdf(file, say = () => {}) {
+async function readPdf(file) {
   const pdf = await openPdf(file);
-  let worker = null;
-  const getWorker = () => (worker ||= lib('tesseract').then((T) => T.createWorker('eng')));
   const pages = [];
-  try {
-    for (let n = 1; n <= pdf.numPages; n++) {
-      const page = await pdf.getPage(n);
-      const tc = await page.getTextContent();
-      const items = tc.items.filter((i) => i.str.trim()).map((i) => ({ s: i.str, x: i.transform[4], y: i.transform[5], w: i.width || 0 }));
-      if (items.length) { pages.push(toLines(items, 3)); continue; }
-      say(`Page ${n} of ${pdf.numPages} is an image, reading its text with OCR... (this can take a few seconds per page)`);
-      try { pages.push(await ocrPage(page, getWorker)); }
-      catch { throw new Error('Could not read the text in this scanned PDF. Check your internet connection and try again.'); }
-    }
-  } finally { if (worker) worker.then((w) => w.terminate()).catch(() => {}); }
+  let blank = 0;
+  for (let n = 1; n <= pdf.numPages; n++) {
+    const page = await pdf.getPage(n);
+    const tc = await page.getTextContent();
+    const items = tc.items.filter((i) => i.str.trim()).map((i) => ({ s: i.str, x: i.transform[4], y: i.transform[5], w: i.width || 0 }));
+    if (!items.length) blank++;
+    pages.push(items.length ? toLines(items, 3) : []);
+  }
+  // Pages without a text layer are pictures (scans). Reading them needs OCR, which DocBrio does not offer yet
+  if (blank === pdf.numPages) throw new Error('This PDF has no text that can be extracted. Scanned PDFs, which are pictures of pages, are not supported yet.');
   return pages;
 }
 
@@ -71,7 +54,7 @@ function PdfToWord() {
   const [files, setFiles] = useState([]);
   const [st, run] = useRun(async (say) => {
     if (!files[0]) return { msg: 'Please choose a PDF first.' };
-    const pages = (await readPdf(files[0], say)).map((lines) => lines.map((l) => {
+    const pages = (await readPdf(files[0])).map((lines) => lines.map((l) => {
       let t = '', p = null;
       l.its.forEach((it) => {
         if (p && it.x - (p.x + p.w) > 1.5 && !t.endsWith(' ') && !it.s.startsWith(' ')) t += ' ';
@@ -83,14 +66,14 @@ function PdfToWord() {
     if (!pages.some((ps) => ps.length)) return { msg: NO_TEXT };
     return { file: mk(await makeDocx(pages), base(files[0]) + '.docx') };
   });
-  return <><Drop accept=".pdf,application/pdf" files={files} setFiles={setFiles} label="Choose a PDF file" /><button className="btn" onClick={run}>Convert to Word</button><Out st={st} />{NOTE('Text is extracted. Complex layouts, images and tables may not be preserved. Scanned or image only PDFs are read with OCR (English), which is slower and may contain small mistakes.')}</>;
+  return <><Drop accept=".pdf,application/pdf" files={files} setFiles={setFiles} label="Choose a PDF file" /><button className="btn" onClick={run}>Convert to Word</button><Out st={st} />{NOTE('Text is extracted. Complex layouts, images and tables may not be preserved. Scanned PDFs, which are pictures of pages, are not supported yet.')}</>;
 }
 
 function PdfToExcel() {
   const [files, setFiles] = useState([]);
   const [st, run] = useRun(async (say) => {
     if (!files[0]) return { msg: 'Please choose a PDF first.' };
-    const pages = await readPdf(files[0], say); const X = await lib('xlsx');
+    const pages = await readPdf(files[0]); const X = await lib('xlsx');
     const wb = X.utils.book_new(); let n = 0;
     pages.forEach((lines, i) => {
       const rows = lines.map((l) => {
@@ -118,7 +101,7 @@ function PdfToExcel() {
     const arr = X.write(wb, { bookType: 'xlsx', type: 'array' });
     return { file: mk(new Blob([arr], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), base(files[0]) + '.xlsx') };
   });
-  return <><Drop accept=".pdf,application/pdf" files={files} setFiles={setFiles} label="Choose a PDF file" /><button className="btn" onClick={run}>Convert to Excel</button><Out st={st} />{NOTE('Columns are detected from text position, so simple tables work best. Each PDF page becomes a sheet. Scanned PDFs are read with OCR (English).')}</>;
+  return <><Drop accept=".pdf,application/pdf" files={files} setFiles={setFiles} label="Choose a PDF file" /><button className="btn" onClick={run}>Convert to Excel</button><Out st={st} />{NOTE('Columns are detected from text position, so simple tables work best. Each PDF page becomes a sheet. Scanned PDFs are not supported yet.')}</>;
 }
 
 function WordToPdf() {

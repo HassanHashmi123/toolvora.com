@@ -167,7 +167,6 @@ export default function Nav({ count }) {
         { name: 'PDF to PowerPoint', slug: 'pdf-to-powerpoint', desc: 'Export PDF pages to .pptx slides' },
         { name: 'JPG to PDF', slug: 'jpg-to-pdf', desc: 'Combine photos into one PDF' },
         { name: 'PDF to JPG', slug: 'pdf-to-jpg', desc: 'Save PDF pages as JPG pictures' },
-        { name: 'MP4 to MP3', slug: 'mp4-to-mp3', desc: 'Coming soon' },
       ],
     },
     {
@@ -191,7 +190,6 @@ export default function Nav({ count }) {
         { name: 'JPG to PNG', slug: 'jpg-to-png', desc: 'Lossless format conversion' },
         { name: 'PNG to ICO', slug: 'png-to-ico', desc: 'Generate multi size favicons' },
         { name: 'AVIF to PNG', slug: 'avif-to-png', desc: 'Convert next gen AVIF to PNG' },
-        { name: 'Image to Text', slug: 'image-to-text', desc: 'Coming soon' },
       ],
     },
     {
@@ -211,7 +209,6 @@ export default function Nav({ count }) {
         { name: 'Email Verifier', slug: 'email-verifier', desc: 'Verify email, extract name & domain' },
         { name: 'Word Counter', slug: 'word-counter', desc: 'Words, characters & reading time' },
         { name: 'Case Converter', slug: 'case-converter', desc: 'Uppercase, lowercase, title case' },
-        { name: 'Short to Long Description', slug: 'short-to-long-description', desc: 'Coming soon' },
       ],
     },
   ];
@@ -318,7 +315,7 @@ export default function Nav({ count }) {
           onClick={(e) => handleNavScroll(e, 'vibeans-showcase')}
           className="saas-nav-link nav-secondary"
         >
-          Architecture
+          How it works
         </Link>
 
         <Link
@@ -496,7 +493,7 @@ export default function Nav({ count }) {
                   <span>Why DocBrio</span>
                 </Link>
                 <Link href="/#vibeans-showcase" onClick={(e) => handleNavScroll(e, 'vibeans-showcase')}>
-                  <span>Vibeans Architecture</span>
+                  <span>About the Builder</span>
                 </Link>
                 <Link href="/#faqs" onClick={(e) => handleNavScroll(e, 'faqs')}>
                   <span>Frequently Asked Questions</span>
