@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { tools, og } from '../../lib/tools';
 
 const TITLE = 'About DocBrio';
-const DESC = 'What DocBrio is, which tools it offers, how your files are handled, and who builds it.';
+const DESC = 'About DocBrio: free PDF, Office and image tools that run in your browser, how your files are handled, and the Vibeans Solutions team behind them.';
 export const metadata = {
   title: TITLE,
   description: DESC,
@@ -24,7 +24,7 @@ export default function AboutPage() {
 
         <h2 style={{ fontSize: '24px', marginTop: 28 }}>What the tools do</h2>
         <p style={{ color: 'var(--ink-secondary)' }}>
-          The PDF tools merge, edit, sign and crop PDF files. The converters change files between PDF, Word, Excel, PowerPoint and JPG. The image tools compress pictures, remove a background or a small object, and convert between PNG, JPG, WebP, AVIF and ICO. There are also a QR code generator, a password generator, an email address checker, a word counter and a case converter. Every tool has its own page that explains what it can and cannot do.
+          The PDF tools merge, compress, split, rotate, edit, sign and crop PDF files. The converters change files between PDF, Word, Excel, PowerPoint and JPG. The image tools compress pictures, remove a background or a small object, and convert between PNG, JPG, WebP, AVIF and ICO. There are also a QR code generator, a password generator, an email address checker, a word counter and a case converter. Every tool has its own page that explains what it can and cannot do.
         </p>
 
         <h2 style={{ fontSize: '24px', marginTop: 28 }}>How your files are handled</h2>

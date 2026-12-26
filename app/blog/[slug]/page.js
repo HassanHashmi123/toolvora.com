@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { posts, getPost } from '../../../lib/posts';
 import { getTool, SITE, og } from '../../../lib/tools';
 import PostBody from '../../../components/PostBody';
+import Breadcrumbs from '../../../components/Breadcrumbs';
+import JsonLd from '../../../components/JsonLd';
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -12,10 +14,10 @@ export function generateMetadata({ params }) {
   const p = getPost(params.slug);
   if (!p) return {};
   return {
-    title: p.title,
+    title: p.seo || p.title,
     description: p.desc,
     alternates: { canonical: `/blog/${p.slug}/` },
-    openGraph: og(p.title, p.desc, `/blog/${p.slug}/`, 'article'),
+    openGraph: og(p.seo || p.title, p.desc, `/blog/${p.slug}/`, 'article'),
   };
 }
 
@@ -23,6 +25,8 @@ export default function Post({ params }) {
   const p = getPost(params.slug);
   if (!p) notFound();
   const t = getTool(p.tool);
+  // Guides about the same tool first, then the newest others
+  const related = [...posts.filter((x) => x.tool === p.tool), ...posts.filter((x) => x.tool !== p.tool)].filter((x) => x.slug !== p.slug).slice(0, 6);
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -31,6 +35,8 @@ export default function Post({ params }) {
     datePublished: p.date,
     dateModified: p.updated || p.date,
     mainEntityOfPage: `${SITE}/blog/${p.slug}/`,
+    image: `${SITE}/og.png`,
+    publisher: { '@type': 'Organization', name: 'DocBrio', logo: { '@type': 'ImageObject', url: `${SITE}/og.png` } },
     author: {
       '@type': 'Organization',
       name: 'Vibeans Solutions',
@@ -40,12 +46,13 @@ export default function Post({ params }) {
 
   return (
     <>
+      <Breadcrumbs trail={[['Guides', '/blog/'], [p.seo || p.title, `/blog/${p.slug}/`]]} />
       <article className="panel" style={{ borderTop: '3px solid var(--vibeans-blue)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
           <span className="article-tag">
             Tutorial
           </span>
-          <span style={{ fontSize: '13px', color: 'var(--ink-muted)' }}>Guide by Vibeans Solutions{p.updated ? ` • Updated ${p.updated}` : ''}</span>
+          <span style={{ fontSize: '13px', color: 'var(--ink-muted)' }}>Guide by Vibeans Solutions • Published {p.date}{p.updated ? ` • Updated ${p.updated}` : ''}</span>
         </div>
 
         <h1 style={{ fontSize: 'clamp(24px, 3.5vw, 36px)', lineHeight: 1.25, marginBottom: 14 }}>
@@ -85,15 +92,24 @@ export default function Post({ params }) {
 
         <div style={{ color: 'var(--ink-secondary)', fontSize: '15.5px', lineHeight: 1.75 }}>
           <PostBody content={p.content} />
+          {p.faq && (
+            <>
+              <h2>Frequently asked questions</h2>
+              {p.faq.map(([q, a]) => (
+                <div key={q}>
+                  <h3>{q}</h3>
+                  <p>{a}</p>
+                </div>
+              ))}
+            </>
+          )}
         </div>
       </article>
 
       <div className="panel info" style={{ marginTop: 24 }}>
         <h2 style={{ fontSize: '20px', marginTop: 0 }}>Explore More Guides</h2>
         <div className="related-grid" style={{ marginTop: 16 }}>
-          {posts
-            .filter((x) => x.slug !== p.slug)
-            .map((x) => (
+          {related.map((x) => (
               <Link key={x.slug} href={`/blog/${x.slug}/`} className="related-card">
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: '14px', fontWeight: 600, color: '#fff', marginBottom: 4 }}>
@@ -111,10 +127,8 @@ export default function Post({ params }) {
         </div>
       </div>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
-      />
+      <JsonLd data={ld} />
+      {p.faq && <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }} />}
     </>
   );
 }

@@ -1,6 +1,7 @@
 import './globals.css';
 import Link from 'next/link';
-import { SITE, tools } from '../lib/tools';
+import { SITE, tools, OG_IMAGE } from '../lib/tools';
+import JsonLd from '../components/JsonLd';
 import Nav from '../components/Nav';
 import DocBrioLogo from '../components/DocBrioLogo';
 import ScrollControls from '../components/ScrollControls';
@@ -24,7 +25,10 @@ export const metadata = {
     url: SITE,
     siteName: 'DocBrio',
     type: 'website',
+    images: [OG_IMAGE],
   },
+  // Title, description and image are taken from each page's openGraph
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport = {
@@ -60,6 +64,15 @@ export default function RootLayout({ children }) {
         </header>
 
         <main>{children}</main>
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@graph': [
+              { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'DocBrio', url: `${SITE}/`, publisher: { '@id': `${SITE}/#org` } },
+              { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'DocBrio', url: `${SITE}/`, logo: `${SITE}/icon.svg`, parentOrganization: { '@type': 'Organization', name: 'Vibeans Solutions', url: 'https://www.vibeanssolutions.site/' } },
+            ],
+          }}
+        />
 
         <footer>
           <div className="footer-inner">
@@ -123,6 +136,11 @@ export default function RootLayout({ children }) {
                   <li><Link href="/tools/word-to-pdf/">Word to PDF</Link></li>
                   <li><Link href="/tools/powerpoint-to-pdf/">PowerPoint to PDF</Link></li>
                   <li><Link href="/tools/merge-pdf/">Merge PDF</Link></li>
+                  <li><Link href="/tools/compress-pdf/">Compress PDF</Link></li>
+                  <li><Link href="/tools/split-pdf/">Split PDF</Link></li>
+                  <li><Link href="/tools/rotate-pdf/">Rotate PDF</Link></li>
+                  <li><Link href="/tools/jpg-to-pdf/">JPG to PDF</Link></li>
+                  <li><Link href="/tools/pdf-to-jpg/">PDF to JPG</Link></li>
                   <li><Link href="/tools/edit-pdf/">Edit PDF</Link></li>
                   <li><Link href="/tools/sign-pdf/">Sign PDF</Link></li>
                   <li><Link href="/tools/crop-pdf/">Crop PDF</Link></li>
@@ -141,6 +159,7 @@ export default function RootLayout({ children }) {
                   <li><Link href="/tools/password-generator/">Password Generator</Link></li>
                   <li><Link href="/tools/word-counter/">Word Counter</Link></li>
                   <li><Link href="/tools/case-converter/">Case Converter</Link></li>
+                  <li><Link href="/tools/">All {tools.length} Tools</Link></li>
                 </ul>
               </div>
 
@@ -244,6 +263,8 @@ export default function RootLayout({ children }) {
                 <Link href="/privacy-policy/">Privacy Policy</Link>
                 <span className="footer-link-dot">•</span>
                 <Link href="/terms/">Terms of Service</Link>
+                <span className="footer-link-dot">•</span>
+                <Link href="/disclaimer/">Disclaimer</Link>
                 <span className="footer-link-dot">•</span>
                 <Link href="/contact/">Contact</Link>
                 <span className="footer-link-dot">•</span>

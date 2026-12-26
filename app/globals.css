@@ -4642,3 +4642,6 @@ footer::before {
 
 
 
+
+.crumbs { font-size: 13px; color: var(--ink-muted); margin: 0 0 14px; line-height: 1.8; }
+.crumbs a { color: var(--vibeans-blue-light); }

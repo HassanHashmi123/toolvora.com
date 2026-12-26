@@ -1,7 +1,7 @@
 import { og } from '../../lib/tools';
 import ContactClient from '../../components/ContactClient';
 
-const DESC = 'Contact the DocBrio team at Vibeans Solutions for support, bug reports, feature requests or a software project.';
+const DESC = 'Contact the DocBrio team at Vibeans Solutions by email or WhatsApp for help with a PDF tool, bug reports, feature requests or a software project.';
 export const metadata = {
   title: 'Contact',
   description: DESC,

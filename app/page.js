@@ -1,12 +1,15 @@
 import Link from 'next/link';
-import { tools, soon, BRAND } from '../lib/tools';
+import { tools, soon, BRAND, OG_IMAGE } from '../lib/tools';
 import HomeClient from '../components/HomeClient';
+import { posts } from '../lib/posts';
 
+const TITLE = 'Free PDF Tools: PDF to Word, Merge, Compress | DocBrio';
+const DESC = 'Free PDF tools online: PDF to Word, Word to PDF, merge, compress, split and sign. No signup, no watermark, and your files are never uploaded.';
 export const metadata = {
-  title: 'Free PDF, Office and Image Tools in Your Browser | DocBrio',
-  description: 'Free online tools for PDF, Word, Excel, PowerPoint and images: convert, merge, edit, sign and compress. Files are processed in your browser, not uploaded.',
+  title: TITLE,
+  description: DESC,
   alternates: { canonical: '/' },
-  openGraph: { title: 'Free PDF, Office and Image Tools in Your Browser | DocBrio', description: 'Free online tools for PDF, Word, Excel, PowerPoint and images: convert, merge, edit, sign and compress. Files are processed in your browser, not uploaded.', url: '/', siteName: BRAND, type: 'website' },
+  openGraph: { title: TITLE, description: DESC, url: '/', siteName: BRAND, type: 'website', images: [OG_IMAGE] },
 };
 
 export default function Home() {
@@ -38,12 +41,12 @@ export default function Home() {
       {/* SaaS Hero Section */}
       <section className="hero">
         <h1>
-          Every Document & PDF Tool You Need,{' '}
+          Free Online PDF Tools,{' '}
           <span className="gradient-text-blue">Right in Your Browser</span>
         </h1>
 
         <p>
-          Convert, compress, edit, merge and sign PDFs, Office files and images.
+          Convert PDF to Word and Word to PDF, merge, compress, split and sign PDF files, and convert images.
           The work is done by your browser, so your files are not uploaded.
         </p>
 
@@ -94,6 +97,18 @@ export default function Home() {
 
       {/* Interactive Tools Search & Category Filter Section */}
       <HomeClient tools={[...tools, ...soon]} />
+
+      <section style={{ margin: '40px 0' }}>
+        <h2 style={{ fontSize: '24px', fontWeight: 800, color: '#fff', marginBottom: 14 }}>Latest PDF Guides</h2>
+        <div className="related-grid">
+          {posts.slice(0, 3).map((p) => (
+            <Link key={p.slug} href={`/blog/${p.slug}/`} className="related-card">{p.title}</Link>
+          ))}
+        </div>
+        <p style={{ marginTop: 14 }}>
+          <Link href="/blog/">Read all guides</Link> or <Link href="/tools/">see every tool on one page</Link>.
+        </p>
+      </section>
 
       {/* 3 Step Interactive Workflow */}
       <section id="how-it-works" style={{ margin: '60px 0 40px', scrollMarginTop: '90px' }}>

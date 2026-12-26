@@ -141,6 +141,9 @@ export default function Nav({ count }) {
       ),
       items: [
         { name: 'Merge PDF', slug: 'merge-pdf', desc: 'Combine multiple PDFs into one document' },
+        { name: 'Compress PDF', slug: 'compress-pdf', desc: 'Make scans small enough to send' },
+        { name: 'Split PDF', slug: 'split-pdf', desc: 'Extract or separate pages' },
+        { name: 'Rotate PDF', slug: 'rotate-pdf', desc: 'Fix sideways pages for good' },
         { name: 'Edit PDF', slug: 'edit-pdf', desc: 'Add text, whiteout mistakes & draw' },
         { name: 'Sign PDF', slug: 'sign-pdf', desc: 'Draw, type & place your signature' },
         { name: 'Crop PDF', slug: 'crop-pdf', desc: 'Trim margins or crop specific areas' },
@@ -279,9 +282,9 @@ export default function Nav({ count }) {
                   <span>{count} tools that run in your browser • Files are not uploaded</span>
                 </div>
                 <Link
-                  href="/#tools-section"
+                  href="/tools/"
                   className="mega-all-link"
-                  onClick={(e) => handleNavScroll(e, 'tools-section')}
+                  onClick={() => setToolsOpen(false)}
                 >
                   <span>View All {count} Tools Directory</span>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -294,36 +297,12 @@ export default function Nav({ count }) {
         </div>
 
         {/* Top-Level SaaS Nav Links */}
-        <Link
-          href="/#how-it-works"
-          onClick={(e) => handleNavScroll(e, 'how-it-works')}
-          className="saas-nav-link nav-secondary"
-        >
-          How It Works
+        <Link href="/" className={`saas-nav-link ${path === '/' ? 'active' : ''}`}>
+          Home
         </Link>
 
-        <Link
-          href="/#why-docbrio"
-          onClick={(e) => handleNavScroll(e, 'why-docbrio')}
-          className="saas-nav-link nav-secondary"
-        >
-          Why DocBrio
-        </Link>
-
-        <Link
-          href="/#vibeans-showcase"
-          onClick={(e) => handleNavScroll(e, 'vibeans-showcase')}
-          className="saas-nav-link nav-secondary"
-        >
-          How it works
-        </Link>
-
-        <Link
-          href="/#faqs"
-          onClick={(e) => handleNavScroll(e, 'faqs')}
-          className="saas-nav-link"
-        >
-          FAQ
+        <Link href="/about/" className={`saas-nav-link ${path === '/about/' ? 'active' : ''}`}>
+          About
         </Link>
 
         <Link
@@ -435,6 +414,12 @@ export default function Nav({ count }) {
                 </svg>
                 <span>Search any document or image tool...</span>
               </button>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 14 }}>
+                {[['/', 'Home'], ['/tools/', 'Tools'], ['/blog/', 'Guides'], ['/about/', 'About'], ['/contact/', 'Contact']].map(([href, label]) => (
+                  <Link key={href} href={href} className="saas-nav-link" onClick={() => setMobileOpen(false)}>{label}</Link>
+                ))}
+              </div>
 
               {/* Category Filter Grid inside Mobile Menu (Strictly contained, 0% overflow) */}
               <div className="mobile-tools-section">

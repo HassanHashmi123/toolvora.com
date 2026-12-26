@@ -14,7 +14,7 @@ export default function Page() {
     <>
       <div className="panel" style={{ borderTop: '3px solid #10b981' }}>
         <h1 style={{ fontSize: 'clamp(24px, 4.5vw, 32px)' }}>Privacy Policy</h1>
-        <p className="sub">Last updated: 10 October 2026 • DocBrio is operated by Vibeans Solutions</p>
+        <p className="sub">Last updated: 26 December 2026 • DocBrio is operated by Vibeans Solutions</p>
 
         <h2>1. Files you process</h2>
         <p>
@@ -34,7 +34,7 @@ export default function Page() {
 
         <h2>3. Advertising and cookies</h2>
         <p>
-          DocBrio shows advertisements from Google AdSense to pay for the service. Third party vendors, including Google, use cookies to serve ads based on your earlier visits to this website or to other websites. Google&apos;s use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and other sites on the internet.
+          DocBrio shows advertisements from Google AdSense to pay for the service. Third party vendors, including Google, use cookies, including the DoubleClick cookie, to serve ads based on your earlier visits to this website or to other websites. Google&apos;s use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and other sites on the internet.
         </p>
         <p>
           You can switch off personalised advertising in{' '}
@@ -53,17 +53,22 @@ export default function Page() {
           The form on the contact page does not send anything to a DocBrio server. It opens a Gmail compose window in a new tab, with your message filled in, and the WhatsApp button opens a chat. If you then send it, we receive what you wrote together with your email address or phone number, and we use it only to answer you.
         </p>
 
-        <h2>6. Children</h2>
+        <h2>6. Your choices and rights</h2>
+        <p>
+          You can block or delete cookies in your browser settings; the tools work without advertising cookies. Depending on where you live, you may have the right to ask what personal data we hold about you, to have it corrected or deleted, and to object to its use. Because your files never reach us, this applies only to messages you have sent us. Write to the address below.
+        </p>
+
+        <h2>7. Children</h2>
         <p>
           DocBrio is a general purpose tool site and is not directed at children under 13. We do not knowingly collect personal information from children.
         </p>
 
-        <h2>7. Changes to this policy</h2>
+        <h2>8. Changes to this policy</h2>
         <p>
           When the way the site handles data changes, we update this page and the date at the top.
         </p>
 
-        <h2>8. Contact</h2>
+        <h2>9. Contact</h2>
         <p>
           Questions about privacy can be sent to <a href="mailto:vibeanssolutions@gmail.com">vibeanssolutions@gmail.com</a> or through the <Link href="/contact/">contact page</Link>.
         </p>

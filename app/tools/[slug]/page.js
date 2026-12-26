@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { tools, soon, getTool, og } from '../../../lib/tools';
-import { getPost } from '../../../lib/posts';
+import { tools, soon, getTool, og, SITE } from '../../../lib/tools';
+import { posts, getPost } from '../../../lib/posts';
+import Breadcrumbs from '../../../components/Breadcrumbs';
+import JsonLd from '../../../components/JsonLd';
 import ToolClient from '../../../components/ToolClient';
 
 export function generateStaticParams() {
@@ -97,7 +99,20 @@ export default function ToolPage({ params }) {
 
   const recommendedTools = getRecommendations(t);
   const about = [].concat(t.about);
-  const guide = t.guide && getPost(t.guide[0]);
+  // The tool's own guide first, then other guides about it, at most three
+  const main = t.guide && getPost(t.guide[0]);
+  const guides = [...(main ? [[main, t.guide[1]]] : []), ...posts.filter((p) => p.tool === t.slug && p !== main).map((p) => [p, p.title])].slice(0, 3);
+  const app = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: t.name,
+    url: `${SITE}/tools/${t.slug}/`,
+    description: t.desc,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript and a current web browser',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  };
   // The Email Verifier looks up the domain through public DNS, so it does not get the "nothing leaves your browser" wording
   const dns = t.slug === 'email-verifier';
 
@@ -113,6 +128,8 @@ export default function ToolPage({ params }) {
 
   return (
     <>
+      <Breadcrumbs trail={[['Tools', '/tools/'], [t.name, `/tools/${t.slug}/`]]} />
+
       {/* Main Interactive Tool Workspace */}
       <div className="panel" style={{ borderTop: '3px solid var(--vibeans-blue)' }}>
         <div className="tool-header-block">
@@ -120,7 +137,7 @@ export default function ToolPage({ params }) {
             {t.badge}
           </div>
           <div style={{ minWidth: 0, flex: 1 }}>
-            <h1 style={{ margin: 0, fontSize: 'clamp(20px, 4vw, 26px)' }}>{t.title.split(/ - | \| |: /)[0]}</h1>
+            <h1 style={{ margin: 0, fontSize: 'clamp(20px, 4vw, 26px)' }}>{t.h1 || t.title.split(/ - | \| |: /)[0]}</h1>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4, flexWrap: 'wrap' }}>
               <span className="tool-security-note">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -244,18 +261,18 @@ export default function ToolPage({ params }) {
 
         {t.links && (
           <>
-            <h2>Related Tools and Guide</h2>
+            <h2>Related Tools and Guides</h2>
             <ul style={{ paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px', color: 'var(--ink-secondary)', marginTop: '10px' }}>
               {t.links.map(([slug, why]) => (
                 <li key={slug} style={{ paddingLeft: '6px' }}>
                   <Link href={`/tools/${slug}/`}>{getTool(slug).name}</Link> {why}.
                 </li>
               ))}
-              {guide && (
-                <li style={{ paddingLeft: '6px' }}>
-                  Guide: <Link href={`/blog/${guide.slug}/`}>{t.guide[1]}</Link>.
+              {guides.map(([p, label]) => (
+                <li key={p.slug} style={{ paddingLeft: '6px' }}>
+                  Guide: <Link href={`/blog/${p.slug}/`}>{label}</Link>.
                 </li>
-              )}
+              ))}
             </ul>
           </>
         )}
@@ -278,10 +295,8 @@ export default function ToolPage({ params }) {
         </div>
       </div>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
-      />
+      <JsonLd data={app} />
+      <JsonLd data={ld} />
     </>
   );
 }
