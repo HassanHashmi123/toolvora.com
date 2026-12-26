@@ -54,3 +54,23 @@ tool text is in the HTML response. Only the tool widgets need JavaScript.
   moving them on a new domain would lose that for no ranking gain.
 - **No page was deleted.** Whether to merge or remove the overlapping image guides (problem 2) is the owner's call.
 - Guides stay at `/blog/<slug>/`, with the existing slug style.
+
+## After the changes (26 December 2026, branch `seo-adsense`, not yet deployed)
+
+- 78 public pages: 34 tools, 36 guides, 8 others. `npm run build` now runs `scripts/check-seo.js`, which fails on a
+  title over 60 characters, a description outside 120 to 155, a missing H1, canonical or sitemap entry, `noindex`,
+  a broken internal link or an orphan page. It passed.
+- New tools (split, rotate, compress) were run in headless Chrome on a 4 page test PDF. No page errors, and no
+  horizontal scrolling at 375 px on the pages checked.
+- Lighthouse mobile on the local build (not comparable one to one with the live figures above):
+  `/` performance 86, SEO 100, LCP 4.2 s. `/tools/merge-pdf/` performance 92, SEO 100, LCP 3.3 s.
+
+## Still open
+
+- LCP is above the 2.5 s target.
+- Some new guides are under the 800 word target (about 750 to 800 visible words including page chrome).
+- JSON-LD has not been checked with Google's Rich Results Test (needs the deployed URLs).
+- Problem 2 (overlapping image guides) needs the owner's decision.
+- Owner to confirm: the contact page promises a reply in under 4 hours; keep it only if it is true.
+- Owner to review the facts in the new guides and add real screenshots and experience.
+- The blog index is not paginated, and the older guides have no FAQ section.
