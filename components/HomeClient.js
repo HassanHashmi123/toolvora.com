@@ -9,7 +9,7 @@ const CATEGORY_META = {
     id: 'PDF',
     name: 'Manage & Edit PDF',
     tabLabel: 'PDF Suite',
-    desc: 'Merge, edit, sign and crop PDF documents without uploading them.',
+    desc: 'Merge, compress, split, rotate, edit, sign and crop PDF files without uploading them.',
     color: '#ef4444',
     bg: 'rgba(239, 68, 68, 0.14)',
     border: 'rgba(239, 68, 68, 0.3)',
