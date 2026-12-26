@@ -1,0 +1,25 @@
+# Removed image guides: each one now points to its tool page
+/blog/how-to-convert-webp-to-png/ /tools/webp-to-png/ 301
+/blog/how-to-convert-webp-to-png /tools/webp-to-png/ 301
+/blog/how-to-convert-webp-to-jpg/ /tools/webp-to-jpg/ 301
+/blog/how-to-convert-webp-to-jpg /tools/webp-to-jpg/ 301
+/blog/how-to-convert-png-to-webp-for-speed/ /tools/png-to-webp/ 301
+/blog/how-to-convert-png-to-webp-for-speed /tools/png-to-webp/ 301
+/blog/how-to-convert-jpg-to-webp/ /tools/jpg-to-webp/ 301
+/blog/how-to-convert-jpg-to-webp /tools/jpg-to-webp/ 301
+/blog/how-to-convert-png-to-jpg/ /tools/png-to-jpg/ 301
+/blog/how-to-convert-png-to-jpg /tools/png-to-jpg/ 301
+/blog/how-to-convert-jpg-to-png/ /tools/jpg-to-png/ 301
+/blog/how-to-convert-jpg-to-png /tools/jpg-to-png/ 301
+/blog/how-to-convert-ico-to-png/ /tools/ico-to-png/ 301
+/blog/how-to-convert-ico-to-png /tools/ico-to-png/ 301
+/blog/how-to-convert-ico-to-jpg/ /tools/ico-to-jpg/ 301
+/blog/how-to-convert-ico-to-jpg /tools/ico-to-jpg/ 301
+/blog/how-to-create-favicon-ico-from-png/ /tools/png-to-ico/ 301
+/blog/how-to-create-favicon-ico-from-png /tools/png-to-ico/ 301
+/blog/how-to-convert-jpg-to-ico-favicon/ /tools/jpg-to-ico/ 301
+/blog/how-to-convert-jpg-to-ico-favicon /tools/jpg-to-ico/ 301
+/blog/how-to-convert-avif-to-png/ /tools/avif-to-png/ 301
+/blog/how-to-convert-avif-to-png /tools/avif-to-png/ 301
+/blog/how-to-convert-png-to-avif/ /tools/png-to-avif/ 301
+/blog/how-to-convert-png-to-avif /tools/png-to-avif/ 301

@@ -70,7 +70,8 @@ tool text is in the HTML response. Only the tool widgets need JavaScript.
 - LCP is above the 2.5 s target.
 - Some new guides are under the 800 word target (about 750 to 800 visible words including page chrome).
 - JSON-LD has not been checked with Google's Rich Results Test (needs the deployed URLs).
-- Problem 2 (overlapping image guides) needs the owner's decision.
+- Problem 2 is resolved: with the owner's approval the 12 overlapping image guides were removed and `public/_redirects`
+  sends their old URLs to the tool pages with a 301. The site now has 24 guides and 66 public pages.
 - Owner to confirm: the contact page promises a reply in under 4 hours; keep it only if it is true.
 - Owner to review the facts in the new guides and add real screenshots and experience.
 - The blog index is not paginated, and the older guides have no FAQ section.
